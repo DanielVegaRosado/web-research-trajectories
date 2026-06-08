@@ -1,0 +1,62 @@
+{
+  "id": "wr-002",
+  "domain": "web_research",
+  "difficulty": "medium",
+  "task": "Find the official documentation for the Pydantic library, state which major version is current, and name two features it lists for that version. Cite your sources.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "I need the official Pydantic documentation, so I'll search to find it and the current version.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "Pydantic library official documentation current version"
+        }
+      },
+      "observation": "Results point to the official docs at docs.pydantic.dev and to PyPI. The current series looks like Pydantic v2 (latest around 2.13)."
+    },
+    {
+      "thought": "docs.pydantic.dev is the official site; I'll open it to confirm the major version.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://docs.pydantic.dev/latest/"
+        }
+      },
+      "observation": "The page redirects to the canonical docs at pydantic.dev/docs/validation/latest/get-started/, which states the current major version is v2 (v2.13.4)."
+    },
+    {
+      "thought": "I'll read the 'Why use Pydantic' section on that page to name two concrete features.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://pydantic.dev/docs/validation/latest/get-started/"
+        }
+      },
+      "observation": "The 'Why use Pydantic' section lists eight features, including 'Powered by type hints' (validation driven by standard Python type annotations) and 'Speed' (a Rust-based core, pydantic-core, for performance)."
+    },
+    {
+      "thought": "I have the current major version from the official docs and two features it lists, so I can answer with citations.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "Pydantic's current major version is v2 (latest v2.13, specifically v2.13.4). Two features the official documentation lists under 'Why use Pydantic' are: (1) 'Powered by type hints' -- validation is driven by standard Python type annotations; and (2) 'Speed' -- a Rust-based core (pydantic-core) makes validation fast. Sources: the official docs at https://docs.pydantic.dev/latest/ (served under https://pydantic.dev/docs/validation/latest/get-started/).",
+  "quality": {
+    "score": 8,
+    "reasoning": "Grounded and correct: the major version and both named features come straight from the official Pydantic docs. Multi-step, including following the redirect to the canonical docs, and it cites the source. Not a 9 because it leans on a single authoritative page without a deliberate second-source check of the version.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-06T17:41:36.779317Z"
+}

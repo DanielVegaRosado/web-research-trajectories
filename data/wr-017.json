@@ -1,0 +1,62 @@
+{
+  "id": "wr-017",
+  "domain": "web_research",
+  "difficulty": "medium",
+  "task": "In which RFC was HTTP/2 originally standardized, and has that RFC since been obsoleted by a newer one? Cite the official source(s).",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "I need the RFC that originally standardized HTTP/2, and whether a newer RFC has replaced it. Go to the IETF/RFC Editor records, not summaries.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "HTTP/2 standard RFC number obsoleted"
+        }
+      },
+      "observation": "HTTP/2 was first published as RFC 7540 (May 2015); a later RFC 9113 (June 2022) is listed as obsoleting it. Authoritative records are at datatracker.ietf.org and rfc-editor.org."
+    },
+    {
+      "thought": "Confirm RFC 7540's title and date, and check its 'Obsoleted by' status on the IETF datatracker.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://datatracker.ietf.org/doc/html/rfc7540"
+        }
+      },
+      "observation": "IETF datatracker, RFC 7540: title 'Hypertext Transfer Protocol Version 2 (HTTP/2)', published May 2015, with the header status 'Obsoleted by RFC 9113'."
+    },
+    {
+      "thought": "Confirm from RFC 9113 itself that it obsoletes 7540, and capture what it changed.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://www.rfc-editor.org/rfc/rfc9113.html"
+        }
+      },
+      "observation": "RFC Editor, RFC 9113 'HTTP/2', June 2022. It states: 'This document obsoletes RFCs 7540 and 8740.' and 'This update to HTTP/2 deprecates the priority signaling defined in RFC 7540.' Abstract: 'This specification describes an optimized expression of the semantics of the Hypertext Transfer Protocol (HTTP), referred to as HTTP version 2 (HTTP/2).'"
+    },
+    {
+      "thought": "Both primary records agree: HTTP/2 was standardized in RFC 7540 (May 2015) and has since been obsoleted by RFC 9113 (June 2022), which among other changes deprecated the original priority scheme.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "HTTP/2 was originally standardized in RFC 7540 ('Hypertext Transfer Protocol Version 2 (HTTP/2)', May 2015). Yes -- it has since been obsoleted: RFC 7540's official IETF status is 'Obsoleted by RFC 9113', and RFC 9113 ('HTTP/2', June 2022) states 'This document obsoletes RFCs 7540 and 8740.' RFC 9113 is a maintenance revision of the same HTTP/2 protocol rather than a new version; notably it 'deprecates the priority signaling defined in RFC 7540'. So the current HTTP/2 specification is RFC 9113, which replaced RFC 7540. Sources: IETF datatracker for RFC 7540 (datatracker.ietf.org/doc/html/rfc7540) and the RFC Editor text of RFC 9113 (rfc-editor.org/rfc/rfc9113.html).",
+  "quality": {
+    "score": 9,
+    "reasoning": "Correct, multi-step and grounded in the two primary IETF/RFC Editor records, with the key facts quoted verbatim: RFC 7540's 'Obsoleted by RFC 9113' status, and RFC 9113's own 'This document obsoletes RFCs 7540 and 8740' plus 'deprecates the priority signaling defined in RFC 7540'. It correctly catches the obsoletion -- the point of the task -- and names what changed, citing both. The only thing short of 10 is the inherent ceiling of a factual lookup; nothing the trajectory did is weak.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-08T10:55:07.867714Z"
+}

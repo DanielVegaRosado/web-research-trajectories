@@ -1,0 +1,52 @@
+{
+  "id": "wr-019",
+  "domain": "web_research",
+  "difficulty": "easy",
+  "task": "According to the official Semantic Versioning 2.0.0 specification, what do the three numbers in a MAJOR.MINOR.PATCH version mean -- specifically, when must each be incremented? Cite the specification.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "Semantic Versioning has an official specification at semver.org; go straight to it rather than a blog summary.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "Semantic Versioning 2.0.0 specification MAJOR MINOR PATCH increment"
+        }
+      },
+      "observation": "The authoritative source is the Semantic Versioning 2.0.0 specification at semver.org, which defines the MAJOR.MINOR.PATCH increment rules."
+    },
+    {
+      "thought": "Read the increment rules verbatim from the spec.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://semver.org/"
+        }
+      },
+      "observation": "Semantic Versioning 2.0.0 (semver.org): 'Given a version number MAJOR.MINOR.PATCH, increment the: MAJOR version when you make incompatible API changes; MINOR version when you add functionality in a backward compatible manner; PATCH version when you make backward compatible bug fixes.' The spec frames this as version numbers conveying 'meaning about the underlying code and what has been modified from one version to the next.'"
+    },
+    {
+      "thought": "The spec states all three rules directly -- that is the complete answer, taken from the primary source.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "Per the official Semantic Versioning 2.0.0 specification (semver.org), a version is written MAJOR.MINOR.PATCH, and you 'increment the: MAJOR version when you make incompatible API changes; MINOR version when you add functionality in a backward compatible manner; PATCH version when you make backward compatible bug fixes.' In short: MAJOR signals breaking/incompatible API changes, MINOR signals new backward-compatible functionality, and PATCH signals backward-compatible bug fixes. Source: the Semantic Versioning 2.0.0 specification (semver.org).",
+  "quality": {
+    "score": 9,
+    "reasoning": "Correct and taken verbatim from the primary source -- the Semantic Versioning 2.0.0 specification at semver.org -- with all three increment rules (MAJOR/MINOR/PATCH) quoted exactly and cited. The only thing short of 10 is the inherent ceiling of a definitional lookup answered from the canonical authority: there is no meaningful second source to verify against, because semver.org is the specification itself.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-08T11:03:55.949973Z"
+}

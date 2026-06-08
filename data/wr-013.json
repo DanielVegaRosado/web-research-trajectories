@@ -1,0 +1,52 @@
+{
+  "id": "wr-013",
+  "domain": "web_research",
+  "difficulty": "hard",
+  "task": "What Monthly Uptime Percentage does Amazon's official Service Level Agreement commit to for Amazon EC2 at the Region level, and what service credit applies when it is missed? Cite the official SLA.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "Only AWS defines its own SLA, so the authoritative source is the official AWS Compute SLA. Search for it.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "Amazon EC2 SLA monthly uptime percentage service credit official"
+        }
+      },
+      "observation": "Official AWS Compute SLA page (aws.amazon.com/compute/sla). Region-level 99.99%, instance-level 99.5%, with service credits as a percentage of the bill."
+    },
+    {
+      "thought": "Read the commitment and the service-credit schedule from the official SLA.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://aws.amazon.com/compute/sla/"
+        }
+      },
+      "observation": "AWS Compute SLA (official). Region-Level: 'AWS will use commercially reasonable efforts to make Amazon EC2 available for each AWS region with a Monthly Uptime Percentage of at least 99.99%.' Single EC2 Instance: at least 99.5%. Service Credit tiers: less than 99.99% but at or above 99.0% -> 10%; less than 99.0% but at or above 95.0% -> 30%; less than 95.0% -> 100%."
+    },
+    {
+      "thought": "That is the commitment and credit schedule, straight from the official SLA. Note this is single-source by nature -- only AWS defines its own SLA, so there is nothing independent to verify it against.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "Amazon's official Compute Service Level Agreement commits, for Amazon EC2 at the Region level, to 'a Monthly Uptime Percentage of at least 99.99%' (the Single-EC2-Instance level is at least 99.5%). When the Region-Level commitment is missed, the customer is eligible for a Service Credit as a percentage of the affected region's EC2 bill, on this schedule: 10% for uptime below 99.99% but at or above 99.0%; 30% below 99.0% but at or above 95.0%; and 100% below 95.0%. Source: Amazon Compute SLA (aws.amazon.com/compute/sla/).",
+  "quality": {
+    "score": 8,
+    "reasoning": "Correct and grounded directly in the primary source -- Amazon's official Compute SLA -- with the commitment (99.99% region-level) and the full service-credit schedule quoted, multi-step and cited. It cannot reach 9 because a company's SLA is single-source by nature: there is no independent source to verify AWS's commitment against, so the answer rests entirely on the one document (appropriate here, but uncorroborated).",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-07T18:15:52.317715Z"
+}

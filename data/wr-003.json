@@ -1,0 +1,92 @@
+{
+  "id": "wr-003",
+  "domain": "web_research",
+  "difficulty": "medium",
+  "task": "Find three surveys or review papers from 2023 or later on evaluating LLM-based agents, and summarize one evaluation challenge they all mention. Cite each paper.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "I need three surveys or review papers (2023 or later) on evaluating LLM-based agents and one challenge they all mention. I'll start by searching for recent surveys.",
+      "tool_call": null,
+      "observation": null
+    },
+    {
+      "thought": "Search for recent surveys on evaluating LLM-based agents.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "survey evaluating LLM-based agents 2024 evaluation challenges"
+        }
+      },
+      "observation": "The top results are two dedicated surveys -- 'Survey on Evaluation of LLM-based Agents' (arXiv:2503.16416) and 'Evaluation and Benchmarking of LLM Agents: A Survey' (arXiv:2507.21504) -- plus assorted benchmark papers."
+    },
+    {
+      "thought": "Open the first survey to confirm it is about agent evaluation and note its open challenges.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://arxiv.org/abs/2503.16416"
+        }
+      },
+      "observation": "Yehudai et al. (2025), described as the first comprehensive survey of LLM-agent evaluation. It flags open gaps in cost-efficiency, safety and robustness and calls for 'fine-grained, scalable evaluation methods'."
+    },
+    {
+      "thought": "Open the second survey's full text to find its concrete evaluation challenge.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://arxiv.org/html/2507.21504v1"
+        }
+      },
+      "observation": "Mohammadi et al. (KDD '25). It states human-in-the-loop evaluation is 'expensive, time-consuming, and challenging to scale' (Sec. 4.3) and lists 'Automated and Scalable Evaluation Techniques' as a future direction (Sec. 6). A search snippet had claimed this survey calls benchmarks 'outdated'; the full text does not say that, so I drop that claim."
+    },
+    {
+      "thought": "Two surveys converge on the cost and scalability of evaluation. I need a third dedicated survey that states the same point, verified in the paper itself rather than from a snippet.",
+      "tool_call": null,
+      "observation": null
+    },
+    {
+      "thought": "Search for a third survey of agent-evaluation tools that discusses the cost of human evaluation.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "survey evaluation tools AI agents human evaluation costly scalable 2025"
+        }
+      },
+      "observation": "This surfaces 'Measuring Data Science Automation: A Survey of Evaluation Tools for AI Assistants and Agents' (arXiv:2506.08800)."
+    },
+    {
+      "thought": "Open the third survey to verify it flags the cost of human evaluation.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://arxiv.org/html/2506.08800v2"
+        }
+      },
+      "observation": "Testini et al. (2025). It notes that involving humans 'makes running the evaluation more costly and less reproducible', motivating automated and simulated evaluation instead."
+    },
+    {
+      "thought": "All three surveys independently flag that reliable evaluation -- especially human/manual evaluation -- is costly and hard to scale, pushing the field toward automated, scalable evaluation. That is the shared challenge; I can answer with all three cited.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "Three surveys, all from 2025 (i.e. 2023 or later), on evaluating LLM/AI agents converge on one evaluation challenge: reliable evaluation -- especially human/manual evaluation -- is costly, labor-intensive and hard to scale, which pushes the field toward automated, scalable evaluation.\n(1) Yehudai et al., 'Survey on Evaluation of LLM-based Agents' (arXiv:2503.16416), lists the need for 'fine-grained, scalable evaluation methods' among its open gaps.\n(2) Mohammadi et al., 'Evaluation and Benchmarking of LLM Agents: A Survey' (arXiv:2507.21504, KDD '25), states human-in-the-loop evaluation is 'expensive, time-consuming, and challenging to scale' and calls for 'Automated and Scalable Evaluation Techniques'.\n(3) Testini et al., 'Measuring Data Science Automation: A Survey of Evaluation Tools for AI Assistants and Agents' (arXiv:2506.08800), notes that involving humans 'makes running the evaluation more costly and less reproducible'.\nSources: https://arxiv.org/abs/2503.16416 ; https://arxiv.org/abs/2507.21504 ; https://arxiv.org/abs/2506.08800",
+  "quality": {
+    "score": 9,
+    "reasoning": "Grounded and correct: each of the three surveys is real (all 2025, so 2023 or later) and the shared challenge -- reliable/human evaluation is costly and hard to scale, motivating automated evaluation -- is backed by an in-source quote from each. Strong method: primary arXiv sources, every claim verified in the paper itself, and a misleading search snippet (that one survey called benchmarks 'outdated') was checked and dropped rather than cited. Genuinely multi-step with a real cross-source synthesis. Not a 10 because the third survey frames the point as cost and reproducibility rather than 'scale' explicitly, so the common thread is slightly looser there.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-06T20:19:03.711809Z"
+}

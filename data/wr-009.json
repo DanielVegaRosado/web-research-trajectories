@@ -1,0 +1,62 @@
+{
+  "id": "wr-009",
+  "domain": "web_research",
+  "difficulty": "hard",
+  "task": "Compare the default job timeout in GitHub Actions versus GitLab CI/CD, identify one meaningful difference, and cite the official documentation for each.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "I need each platform's default job timeout from official docs. Start by locating both.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "GitHub Actions job timeout default minutes GitLab CI default job timeout"
+        }
+      },
+      "observation": "GitHub: the job-level timeout-minutes defaults to 360 (6 hours); the official 'Actions limits' page states jobs run up to 6 hours. GitLab: the default CI/CD job timeout is 60 minutes (docs.gitlab.com pipeline settings)."
+    },
+    {
+      "thought": "Confirm GitHub's limit from the official Actions docs.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://docs.github.com/en/actions/reference/limits"
+        }
+      },
+      "observation": "GitHub Actions limits (official): 'Each job in a workflow can run for up to 6 hours of execution time. If a job reaches this limit, the job is terminated and fails.' (6 hours = 360 minutes; the job-level timeout-minutes default is likewise 360.)"
+    },
+    {
+      "thought": "Now GitLab's default job timeout from its official docs.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://docs.gitlab.com/ci/pipelines/settings/"
+        }
+      },
+      "observation": "GitLab 'Customize pipeline configuration' (official): the CI/CD job timeout 'Must be 10 minutes or more, and less than one month. Default is 60 minutes.'"
+    },
+    {
+      "thought": "GitHub defaults to a 6-hour ceiling, GitLab to 60 minutes -- a clear six-fold difference.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "GitHub Actions and GitLab CI/CD differ sharply in their default job time limit. GitHub Actions: a job runs up to 6 hours (360 minutes) before it is cancelled -- 'Each job in a workflow can run for up to 6 hours of execution time' (GitHub-hosted runners). GitLab CI/CD: the default job timeout is 60 minutes ('Default is 60 minutes'; configurable from 10 minutes up to under a month). Meaningful difference: GitHub's default ceiling is six times GitLab's -- 6 hours versus 1 hour -- so a long job that finishes under GitHub Actions' defaults would be cancelled at the one-hour mark on GitLab unless its timeout is raised. Sources: GitHub Actions limits (docs.github.com/en/actions/reference/limits) and GitLab pipeline settings (docs.gitlab.com/ci/pipelines/settings/).",
+  "quality": {
+    "score": 8,
+    "reasoning": "Correct, multi-step, and cited to the official docs of both platforms, with a clear and meaningful difference (GitHub's 6-hour default ceiling vs GitLab's 60-minute default, a six-fold gap). The softness keeping it from a 9 is on the GitHub side: the figure is taken from the 'Actions limits' page (the 6-hour hosted-runner execution limit) rather than the literal 'timeout-minutes: 360' default in the workflow-syntax reference; the two coincide at 6 hours, but it is a slightly oblique source for the word 'default.'",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-07T17:24:02.861525Z"
+}

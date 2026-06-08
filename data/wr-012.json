@@ -1,0 +1,65 @@
+{
+  "id": "wr-012",
+  "domain": "web_research",
+  "difficulty": "medium",
+  "task": "Which web server software has the largest market share today, and what share does it hold? Cite your source(s).",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "Web-server market share has no official/primary source, so I'll rely on third-party aggregators and watch for disagreement.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "web server market share Nginx Apache Cloudflare 2026"
+        }
+      },
+      "observation": "Two main aggregators: W3Techs (a usage survey) and Netcraft (counts all sites/hostnames seen). They report different leaders and figures. No official primary source exists."
+    },
+    {
+      "thought": "Read W3Techs' current web-server usage figures.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://w3techs.com/technologies/overview/web_server"
+        }
+      },
+      "observation": "W3Techs, 7 June 2026: Nginx 32.3% ('of all the websites whose web server we know'), Cloudflare Server 28.1%, Apache 23.3%, LiteSpeed 15.2%. Nginx is the most-used."
+    },
+    {
+      "thought": "Cross-check against Netcraft, whose methodology differs.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://www.netcraft.com/blog/february-2026-web-server-survey"
+        }
+      },
+      "observation": "Netcraft, February 2026 (counts all sites/hostnames): nginx 321.6M sites (22.65%), Cloudflare 216.8M (15.27%), Apache 173.1M (12.19%), OpenResty 113.8M (8.01%). Different methodology and different percentages; in the 'active sites' subset Cloudflare leads (20.62%)."
+    },
+    {
+      "thought": "Both put Nginx first overall, but the shares differ a lot (32.3% vs 22.65%) and there is no primary source -- these are third-party estimates that disagree by method. I can say Nginx leads, but only as an aggregator estimate, not a verifiable figure.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "By most usage measures, Nginx currently has the largest web-server market share -- but the exact figure depends on the source, and there is no official/primary source for this statistic. W3Techs (7 June 2026) puts Nginx at 32.3% of sites with a known server, ahead of Cloudflare (28.1%) and Apache (23.3%). Netcraft's February 2026 survey, which counts all sites/hostnames differently, puts nginx at 22.65% (Cloudflare 15.27%, Apache 12.19%). So the honest answer is: Nginx leads by most aggregators' usage measures, but the share (roughly 23-32%) varies by methodology and cannot be tied to a single authoritative figure. Sources: W3Techs (w3techs.com/technologies/overview/web_server) and Netcraft's web server survey (netcraft.com).",
+  "quality": {
+    "score": 6,
+    "reasoning": "Trust holds: the answer is correct and, importantly, honestly framed as a third-party estimate rather than a hard fact, so it does not overclaim. But the method is inherently weak for this question -- there is no official/primary source for web-server market share, so it rests on secondary aggregators (W3Techs, Netcraft) that disagree by methodology (Nginx at 32.3% vs 22.65%), and the figure cannot be independently verified. A secondary source standing in for a primary one, plus an unverifiable key figure, put it in the revise band.",
+    "flags": [
+      "unofficial_source",
+      "unverified_claim"
+    ],
+    "verdict": "revise"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-07T18:15:52.317304Z"
+}

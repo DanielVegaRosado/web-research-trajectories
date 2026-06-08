@@ -1,0 +1,52 @@
+{
+  "id": "wr-023",
+  "domain": "web_research",
+  "difficulty": "medium",
+  "task": "According to RFC 9110 (HTTP Semantics), what does it mean for an HTTP request method to be 'idempotent', and which of GET, POST, PUT, and DELETE are idempotent? Cite the specification.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "Idempotency is defined precisely in the HTTP Semantics spec, RFC 9110; go to the primary source rather than a tutorial.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "RFC 9110 idempotent methods definition PUT DELETE POST safe"
+        }
+      },
+      "observation": "The definition is in RFC 9110 (HTTP Semantics), Section 9.2.2 (Idempotent Methods); the safe methods are defined in Section 9.2.1. I'll read it directly."
+    },
+    {
+      "thought": "Read the exact definition and the list of idempotent methods.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2"
+        }
+      },
+      "observation": "RFC 9110, Section 9.2.2: 'A request method is considered \"idempotent\" if the intended effect on the server of multiple identical requests with that method is the same as the effect for a single such request.' and 'Of the request methods defined by this specification, PUT, DELETE, and safe request methods are idempotent.' Section 9.2.1 lists the safe methods as GET, HEAD, OPTIONS, and TRACE. POST is neither safe nor listed as idempotent."
+    },
+    {
+      "thought": "So idempotent means repeating the request has the same intended effect on the server as making it once. GET (safe), PUT and DELETE are idempotent; POST is not.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "Per RFC 9110 (HTTP Semantics, Section 9.2.2), 'A request method is considered \"idempotent\" if the intended effect on the server of multiple identical requests with that method is the same as the effect for a single such request.' The spec states: 'Of the request methods defined by this specification, PUT, DELETE, and safe request methods are idempotent.' The safe methods (Section 9.2.1) are GET, HEAD, OPTIONS, and TRACE. So of GET, POST, PUT, DELETE: GET (safe), PUT, and DELETE are idempotent, while POST is not. (Idempotency concerns the intended effect on server state -- a server may still log each request or keep a revision history without breaking it.) Source: RFC 9110, Sections 9.2.1-9.2.2.",
+  "quality": {
+    "score": 9,
+    "reasoning": "Correct and grounded in the primary specification (RFC 9110, HTTP Semantics), with the definition of idempotency and the list of idempotent methods quoted verbatim from Section 9.2.2 and the safe methods from Section 9.2.1, and cited. It classifies all four requested methods correctly (GET/PUT/DELETE idempotent, POST not) and adds the standard, well-grounded caveat that idempotency concerns the intended server effect. The only thing short of 10 is the inherent ceiling of a definitional lookup answered from the defining spec; there is no meaningful second source to verify against.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-08T11:14:22.414446Z"
+}

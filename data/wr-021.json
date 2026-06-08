@@ -1,0 +1,62 @@
+{
+  "id": "wr-021",
+  "domain": "web_research",
+  "difficulty": "hard",
+  "task": "Compare the default transaction isolation level of PostgreSQL versus MySQL's InnoDB engine, identify the difference, and cite the official documentation for each.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "I need each database's default isolation level from its own official manual, then compare. They are commonly said to differ, so I'll confirm both.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "PostgreSQL default transaction isolation level MySQL InnoDB default"
+        }
+      },
+      "observation": "PostgreSQL's docs state its default and MySQL's InnoDB docs state theirs; they are widely cited as differing. The primary sources are each project's official manual."
+    },
+    {
+      "thought": "Get PostgreSQL's default from the official documentation.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+        }
+      },
+      "observation": "PostgreSQL official documentation (Transaction Isolation): 'Read Committed is the default isolation level in PostgreSQL.'"
+    },
+    {
+      "thought": "Get InnoDB's default from the MySQL reference manual.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://dev.mysql.com/doc/refman/8.0/en/innodb-transaction-isolation-levels.html"
+        }
+      },
+      "observation": "MySQL Reference Manual (InnoDB transaction isolation levels): 'The default isolation level for InnoDB is REPEATABLE READ.'"
+    },
+    {
+      "thought": "Both use the SQL-standard level names but pick different defaults: PostgreSQL = Read Committed, MySQL/InnoDB = Repeatable Read. That is a concrete, consequential difference.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "The two databases default to different SQL-standard isolation levels. PostgreSQL's official documentation states: 'Read Committed is the default isolation level in PostgreSQL.' MySQL's reference manual states: 'The default isolation level for InnoDB is REPEATABLE READ.' So out of the box MySQL/InnoDB uses the stricter REPEATABLE READ (a transaction reads from a consistent snapshot, so non-repeatable reads are prevented), whereas PostgreSQL uses READ COMMITTED (each statement sees the latest committed data, so non-repeatable reads are possible by default). The practical consequence: the same application code can show different concurrency behavior depending on the engine unless the isolation level is set explicitly. Sources: PostgreSQL documentation (postgresql.org/docs/current/transaction-iso.html) and MySQL Reference Manual (dev.mysql.com/doc/refman/8.0/en/innodb-transaction-isolation-levels.html).",
+  "quality": {
+    "score": 9,
+    "reasoning": "Correct and grounded in both primary official manuals, with each default quoted verbatim -- PostgreSQL's 'Read Committed is the default isolation level in PostgreSQL' and MySQL's 'The default isolation level for InnoDB is REPEATABLE READ' -- and both cited. The comparison is multi-step and coherent, and the stated consequence (non-repeatable reads possible by default in PostgreSQL but not under InnoDB's default) is a standard, well-supported reading of those levels. The only thing short of 10 is the inherent ceiling of a factual comparison; nothing the trajectory did is weak.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-08T11:03:55.951649Z"
+}

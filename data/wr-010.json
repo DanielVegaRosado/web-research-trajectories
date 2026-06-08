@@ -1,0 +1,62 @@
+{
+  "id": "wr-010",
+  "domain": "web_research",
+  "difficulty": "hard",
+  "task": "Using the official HTTP/3 specification (RFC 9114) and one popular explainer, identify one detail the specification states that the explainer omits or simplifies. Cite both.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "I need a concrete low-level rule in RFC 9114 and a popular explainer that omits it. Start with the spec's control-stream framing rules.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "RFC 9114 HTTP/3 control stream SETTINGS frame first frame H3_FRAME_UNEXPECTED"
+        }
+      },
+      "observation": "RFC 9114 (rfc-editor.org/rfc/rfc9114.html) is the official HTTP/3 spec; it defines the control stream and the rule that SETTINGS must be the first frame, enforced with H3_FRAME_UNEXPECTED. A widely-read high-level explainer is the Wikipedia 'HTTP/3' article."
+    },
+    {
+      "thought": "Pull the exact normative requirement from the primary source.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://www.rfc-editor.org/rfc/rfc9114.html"
+        }
+      },
+      "observation": "RFC 9114 (HTTP/3): 'A SETTINGS frame MUST be sent as the first frame of each control stream (see Section 6.2.1) by each peer, and it MUST NOT be sent subsequently.' And: 'If an endpoint receives a second SETTINGS frame on the control stream, the endpoint MUST respond with a connection error of type H3_FRAME_UNEXPECTED.' A SETTINGS frame on any other stream is likewise an H3_FRAME_UNEXPECTED connection error."
+    },
+    {
+      "thought": "Now check whether a popular high-level explainer covers this. Wikipedia's HTTP/3 article is a good test.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://en.wikipedia.org/wiki/HTTP/3"
+        }
+      },
+      "observation": "Wikipedia 'HTTP/3' explains HTTP/3 runs over QUIC (UDP-based), fixes TCP head-of-line blocking, uses TLS-encrypted transport and native multiplexing, and is widely supported by browsers and servers. It does not mention HTTP/3 control streams, unidirectional stream types, or the SETTINGS frame -- it stays above frame-level protocol mechanics."
+    },
+    {
+      "thought": "There is the gap: the RFC's mandatory control-stream SETTINGS rule is a normative connection-setup detail that the popular explainer omits entirely.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "Detail the spec states that the explainer omits: RFC 9114 (the official HTTP/3 specification) mandates a control-stream rule -- 'A SETTINGS frame MUST be sent as the first frame of each control stream ... and it MUST NOT be sent subsequently,' and 'If an endpoint receives a second SETTINGS frame on the control stream, the endpoint MUST respond with a connection error of type H3_FRAME_UNEXPECTED.' This connection-level SETTINGS requirement is a normative part of how every HTTP/3 connection is established. The popular Wikipedia 'HTTP/3' explainer omits it entirely: it covers QUIC-over-UDP, head-of-line blocking, encryption and multiplexing, but never mentions HTTP/3's control stream, stream types, or the SETTINGS frame -- so a reader would not learn that HTTP/3 has a mandatory control stream whose first frame must be SETTINGS. Sources: RFC 9114 (rfc-editor.org/rfc/rfc9114.html) and Wikipedia, 'HTTP/3' (en.wikipedia.org/wiki/HTTP/3).",
+  "quality": {
+    "score": 9,
+    "reasoning": "A clean spec-vs-explainer finding on a hard task: pulled an exact normative requirement from the primary RFC (the SETTINGS-first-frame control-stream rule and its H3_FRAME_UNEXPECTED enforcement) and verified by reading the popular Wikipedia explainer that it genuinely omits the control stream, stream types and SETTINGS frame. Both sources cited. The only thing short of 10 is inherent: 'the explainer never mentions X' is a negative/absence claim, bounded by what was read, so it cannot be a perfect 10.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-07T17:24:02.861972Z"
+}

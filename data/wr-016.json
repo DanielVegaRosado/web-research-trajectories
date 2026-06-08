@@ -1,0 +1,62 @@
+{
+  "id": "wr-016",
+  "domain": "web_research",
+  "difficulty": "medium",
+  "task": "According to the official Docker documentation, what can the ADD instruction in a Dockerfile do that COPY cannot, and which of the two does Docker recommend by default? Cite the documentation.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "This is a definitional question, so I want Docker's own documentation, not a blog. Search for the official reference.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "Dockerfile ADD vs COPY official documentation reference"
+        }
+      },
+      "observation": "The authoritative pages are Docker's Dockerfile reference (docs.docker.com/reference/dockerfile/) for the instruction definitions and the build best-practices guide (docs.docker.com/build/building/best-practices/) for the recommendation."
+    },
+    {
+      "thought": "Read the exact definitions of COPY and ADD from the Dockerfile reference.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://docs.docker.com/reference/dockerfile/"
+        }
+      },
+      "observation": "Docker's Dockerfile reference: COPY -- 'The COPY instruction copies new files or directories from <src> and adds them to the filesystem of the image at the path <dest>.' ADD adds three things COPY lacks: 'If <src> is a URL, the contents of the URL are downloaded and placed at the specified destination'; 'If <src> is a Git repository, the repository is cloned to the specified destination'; and 'If <src> is a local tar archive, it is decompressed and extracted to the specified destination.'"
+    },
+    {
+      "thought": "Now get Docker's recommendation on which to prefer, from the best-practices guide.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://docs.docker.com/build/building/best-practices/"
+        }
+      },
+      "observation": "Docker's build best-practices guide: 'COPY supports basic copying of files into the container, from the build context or from a stage in a multi-stage build', while 'The ADD instruction is best for when you need to download a remote artifact as part of your build.' Docker treats COPY as the default and reserves ADD for remote downloads and tar auto-extraction."
+    },
+    {
+      "thought": "Clear answer: ADD = COPY plus remote URL/Git fetch and local-tar auto-extraction; Docker recommends COPY by default and ADD only for those extra cases.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "Per Docker's official documentation, COPY and ADD both copy local files into the image, but ADD can do three things COPY cannot: download a remote URL ('If <src> is a URL, the contents of the URL are downloaded and placed at the specified destination'), clone a Git repository ('If <src> is a Git repository, the repository is cloned to the specified destination'), and auto-extract a local tar archive ('If <src> is a local tar archive, it is decompressed and extracted to the specified destination'). COPY only does the basic copy: 'The COPY instruction copies new files or directories from <src> and adds them to the filesystem of the image.' Docker recommends COPY by default -- the best-practices guide describes COPY as 'basic copying of files into the container', while 'The ADD instruction is best for when you need to download a remote artifact as part of your build.' Sources: Docker's Dockerfile reference (docs.docker.com/reference/dockerfile/) and build best-practices guide (docs.docker.com/build/building/best-practices/).",
+  "quality": {
+    "score": 8,
+    "reasoning": "Correct and fully grounded in Docker's own documentation, with the COPY and ADD definitions and the 'prefer COPY' recommendation all quoted verbatim from the official Dockerfile reference and best-practices guide, and both cited. It earns a keep but not a 9 because every source is the same single authority (Docker's docs) -- appropriate for a definitional question, where no independent cross-check is possible, but it means the answer rests on one vendor's word rather than being corroborated, and the recommendation is framed as best-practice guidance rather than a hard rule.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-08T10:55:07.867286Z"
+}

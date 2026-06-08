@@ -1,0 +1,62 @@
+{
+  "id": "wr-008",
+  "domain": "web_research",
+  "difficulty": "medium",
+  "task": "Since which version of PostgreSQL has the SQL MERGE statement been available? Cite the official documentation.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "The authoritative source for when a feature landed is the PostgreSQL release notes. Let me find which version introduced MERGE.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "PostgreSQL MERGE command introduced version release notes"
+        }
+      },
+      "observation": "Results point to the PostgreSQL 15 release notes (postgresql.org/docs/release/15.0/), the official MERGE reference page, and blog posts stating MERGE arrived in PostgreSQL 15."
+    },
+    {
+      "thought": "Confirm from the primary source: the official PostgreSQL 15 release notes.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://www.postgresql.org/docs/release/15.0/"
+        }
+      },
+      "observation": "PostgreSQL 15 release notes. Overview lists 'Support for the SQL MERGE command.' Utility Commands section: 'Add SQL MERGE command to adjust one table to match another (Simon Riggs, Pavan Deolasee, Álvaro Herrera, Amit Langote).'"
+    },
+    {
+      "thought": "That pins the version to 15. Corroborate with the official MERGE reference page.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://www.postgresql.org/docs/current/sql-merge.html"
+        }
+      },
+      "observation": "Official MERGE command reference. Description: 'MERGE performs actions that modify rows in the target table ... using the data_source.' Compatibility: 'This command conforms to the SQL standard.' Confirms MERGE is an official, supported PostgreSQL command."
+    },
+    {
+      "thought": "The release notes show MERGE was added in PostgreSQL 15, and the reference page documents it as a standard command. Answer: since version 15.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "The SQL MERGE statement has been available in PostgreSQL since version 15 (released October 2022). The PostgreSQL 15 release notes list it explicitly -- 'Add SQL MERGE command to adjust one table to match another' -- and it is documented as a standard-conforming command in the official MERGE reference. Sources: PostgreSQL 15 release notes (postgresql.org/docs/release/15.0/) and the official MERGE reference (postgresql.org/docs/current/sql-merge.html).",
+  "quality": {
+    "score": 8,
+    "reasoning": "Correct and grounded in the primary source: the official PostgreSQL 15 release notes, quoted verbatim ('Add SQL MERGE command...'), establish that MERGE was introduced in version 15, and the official MERGE reference corroborates it as a standard command. Multi-step and cited. The minor softness keeping it from a 9 is that the version-specific claim ('15') rests on the release notes alone -- the second source confirms the command exists and conforms to the SQL standard but does not independently restate the introducing version.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-07T17:24:02.861117Z"
+}

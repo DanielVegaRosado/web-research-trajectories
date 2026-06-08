@@ -1,0 +1,62 @@
+{
+  "id": "wr-025",
+  "domain": "web_research",
+  "difficulty": "hard",
+  "task": "Identify one substantive difference between TCP and UDP, and cite the official specification for each (RFC 9293 for TCP, RFC 768 for UDP).",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "I want one substantive TCP-vs-UDP difference grounded in both primary RFCs: RFC 9293 (TCP) and RFC 768 (UDP).",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "TCP reliable connection-oriented RFC 9293 UDP connectionless RFC 768"
+        }
+      },
+      "observation": "Primary sources: RFC 9293 (TCP) describes a reliable, ordered, connection-oriented service; RFC 768 (UDP) describes a minimal, connectionless, best-effort datagram service. I'll quote each."
+    },
+    {
+      "thought": "Get TCP's reliability and connection description from RFC 9293.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://www.rfc-editor.org/rfc/rfc9293.html"
+        }
+      },
+      "observation": "RFC 9293 (TCP): 'TCP provides a reliable, in-order, byte-stream service to applications.' It elaborates: 'TCP reliability consists of detecting packet losses (via sequence numbers) and errors (via per-segment checksums), as well as correction via retransmission.' TCP is connection-oriented."
+    },
+    {
+      "thought": "Get UDP's contrasting description from RFC 768.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://www.rfc-editor.org/rfc/rfc768.html"
+        }
+      },
+      "observation": "RFC 768 (UDP): UDP 'provides a procedure for application programs to send messages to other programs with a minimum of protocol mechanism', and 'This protocol is transaction oriented, and delivery and duplicate protection are not guaranteed.' There is no connection setup and no reliability or ordering guarantee."
+    },
+    {
+      "thought": "Clear substantive difference: TCP is connection-oriented and reliable (lost or corrupted segments are detected and retransmitted, data delivered in order), whereas UDP is connectionless and best-effort, with delivery, ordering, and duplicate protection explicitly not guaranteed.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "One substantive difference is reliability and connection orientation. TCP (RFC 9293) 'provides a reliable, in-order, byte-stream service to applications'; its 'reliability consists of detecting packet losses (via sequence numbers) and errors (via per-segment checksums), as well as correction via retransmission', over an established connection. UDP (RFC 768) is the opposite by design: it offers 'a minimum of protocol mechanism', is 'transaction oriented', and 'delivery and duplicate protection are not guaranteed' -- there is no connection, no retransmission, and no ordering guarantee. So TCP trades overhead for guaranteed, ordered delivery, while UDP is a lightweight, connectionless, best-effort datagram service. Sources: RFC 9293 (TCP) and RFC 768 (UDP).",
+  "quality": {
+    "score": 9,
+    "reasoning": "Correct and grounded in both primary RFCs, with the contrasting properties quoted verbatim -- TCP's 'reliable, in-order, byte-stream service' and retransmission-based reliability from RFC 9293, and UDP's 'minimum of protocol mechanism' with 'delivery and duplicate protection are not guaranteed' from RFC 768 -- and both cited. The chosen difference (reliable/connection-oriented versus best-effort/connectionless) is substantive and multi-step. The only thing short of 10 is the inherent ceiling of a factual comparison; nothing the trajectory did is weak.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-08T11:14:22.417745Z"
+}

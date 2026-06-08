@@ -1,0 +1,62 @@
+{
+  "id": "wr-026",
+  "domain": "web_research",
+  "difficulty": "hard",
+  "task": "Compare the default maximum allowed size of a client request body in nginx versus Apache HTTP Server, identify the difference, and cite the official documentation for each.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "I need each server's DEFAULT request-body size limit from its own official docs -- and Apache's default is commonly misremembered as 'unlimited', so I'll verify the current value rather than assume.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "nginx client_max_body_size default Apache LimitRequestBody default"
+        }
+      },
+      "observation": "nginx's limit is the client_max_body_size directive; Apache's is LimitRequestBody, each documented in its project's official module reference. Apache's default is often wrongly stated as 0/unlimited, so I'll confirm the current value from the docs."
+    },
+    {
+      "thought": "Get nginx's default and behavior from the official module docs.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://nginx.org/en/docs/http/ngx_http_core_module.html"
+        }
+      },
+      "observation": "nginx official docs (ngx_http_core_module), client_max_body_size: 'Default: client_max_body_size 1m;' -- 'Sets the maximum allowed size of the client request body. If the size in a request exceeds the configured value, the 413 (Request Entity Too Large) error is returned to the client.' Setting it to 0 disables the check."
+    },
+    {
+      "thought": "Get Apache's current default for LimitRequestBody from the official core docs / directive quick reference.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://httpd.apache.org/docs/2.4/mod/quickreference.html"
+        }
+      },
+      "observation": "Apache official docs (core module), LimitRequestBody: the directive quick reference lists its default as '1073741824' bytes (1 GiB). The directive sets a limit on the allowed size of an HTTP request message body; a value of 0 would mean unlimited, but 0 is not the default. So Apache's current default caps request bodies at 1 GiB, not unlimited."
+    },
+    {
+      "thought": "Both servers impose a default limit (which corrects the 'Apache is unlimited by default' myth), but the magnitudes differ hugely: nginx defaults to 1 MB, Apache to 1 GiB -- about a 1000x difference.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "Both servers limit request-body size by default, but at very different magnitudes. nginx's official docs set client_max_body_size to 'Default: client_max_body_size 1m;' (1 MB) and return '413 (Request Entity Too Large)' when it is exceeded. Apache HTTP Server's LimitRequestBody, per its official core-module documentation, defaults to 1073741824 bytes (1 GiB) -- a value of 0 would mean unlimited, but 0 is not the default. So out of the box nginx rejects request bodies larger than 1 MB, whereas Apache allows up to 1 GiB: both impose a limit by default (contrary to the common belief that Apache is unlimited), but nginx's default is roughly 1000x stricter. Sources: nginx ngx_http_core_module documentation (client_max_body_size) and Apache HTTP Server core documentation (LimitRequestBody).",
+  "quality": {
+    "score": 9,
+    "reasoning": "Correct and grounded in both projects' official documentation, with nginx's default quoted verbatim ('Default: client_max_body_size 1m;', 413 on exceedance) and Apache's current default (1073741824 bytes / 1 GiB) taken from the official core-module reference. The trajectory specifically verifies Apache's current default instead of repeating the common but outdated claim that it is unlimited, and states the substantive difference (1 MB versus 1 GiB, ~1000x). The only thing short of 10 is an inherent ceiling: these are upstream defaults that real-world distributions and reverse-proxy setups frequently override, so the practical limit on a given server can differ -- nothing the trajectory got wrong.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-08T11:14:22.432142Z"
+}

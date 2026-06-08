@@ -1,0 +1,62 @@
+{
+  "id": "wr-007",
+  "domain": "web_research",
+  "difficulty": "easy",
+  "task": "What is the current Active LTS version of Node.js, and until when is it supported (its End-of-Life date)? Cite the official source.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "Node.js LTS status is time-sensitive, so I won't trust memory -- I need the official release schedule.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "Node.js release schedule LTS end of life official"
+        }
+      },
+      "observation": "Top result: nodejs.org/en/about/previous-releases (the official Node.js release schedule). Also endoflife.date/nodejs and several blog posts."
+    },
+    {
+      "thought": "The official schedule lives on nodejs.org (and the machine-readable schedule.json it is built from). Let me read the current LTS line.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://nodejs.org/en/about/previous-releases"
+        }
+      },
+      "observation": "Official Node.js release schedule: Node.js 24 'Krypton' is Active LTS (LTS since 2025-10-28, enters maintenance 2026-10-20, End-of-Life 2028-04-30). Node.js 22 'Jod' is Maintenance LTS (End-of-Life 2027-04-30). Node.js 20 'Iron' reached End-of-Life on 2026-04-30."
+    },
+    {
+      "thought": "LTS status changes over time, so let me verify against a second source before answering.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://endoflife.date/nodejs"
+        }
+      },
+      "observation": "endoflife.date agrees: Node.js 24 is Active LTS, EOL 30 Apr 2028; Node.js 22 is Maintenance LTS, EOL 30 Apr 2027; Node.js 20 reached EOL on 30 Apr 2026."
+    },
+    {
+      "thought": "Both the official schedule and endoflife.date agree. Node.js 24 'Krypton' is the current Active LTS, supported through 30 April 2028.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "As of June 2026, the current Active LTS version of Node.js is Node.js 24 ('Krypton'), supported until its End-of-Life on 30 April 2028 (it became Active LTS on 2025-10-28 and moves to Maintenance LTS on 2026-10-20). The previous line, Node.js 22 ('Jod'), is now in Maintenance LTS until 30 April 2027. Source: official Node.js release schedule (nodejs.org/en/about/previous-releases), cross-checked against endoflife.date/nodejs.",
+  "quality": {
+    "score": 9,
+    "reasoning": "Recognized the answer is time-sensitive and went to the official Node.js release schedule instead of relying on memory, read the Active LTS line (Node.js 24 'Krypton', EOL 2028-04-30), and cross-checked it against endoflife.date, which agreed. Correct, grounded in the primary source, and verified. The only thing short of 10 is inherent: LTS status is time-sensitive, so the answer holds only as of this date.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-07T17:24:02.860542Z"
+}

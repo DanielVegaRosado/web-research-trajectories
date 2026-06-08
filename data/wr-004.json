@@ -1,0 +1,82 @@
+{
+  "id": "wr-004",
+  "domain": "web_research",
+  "difficulty": "hard",
+  "task": "Find two reputable sources that define the term 'AI agent' differently. Quote each definition and explain one substantive way they diverge. Cite both sources.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "I need two reputable sources that define 'AI agent' differently, with an exact quote from each and one substantive way they diverge. A modern LLM-era definition and a classic textbook one are likely to disagree, so I'll get one of each.",
+      "tool_call": null,
+      "observation": null
+    },
+    {
+      "thought": "Find Anthropic's definition of an agent.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "Anthropic building effective agents definition agents vs workflows"
+        }
+      },
+      "observation": "The top result is Anthropic's article 'Building Effective Agents', which contrasts agents with workflows."
+    },
+    {
+      "thought": "Open the Anthropic article to get the exact wording of its agent definition.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://www.anthropic.com/research/building-effective-agents"
+        }
+      },
+      "observation": "Anthropic defines agents as 'systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks', as opposed to workflows, which are 'systems where LLMs and tools are orchestrated through predefined code paths'."
+    },
+    {
+      "thought": "That is a narrow, LLM-centric definition that hinges on autonomy. For a genuine contrast I'll get the classic Russell & Norvig textbook definition, which is much broader.",
+      "tool_call": null,
+      "observation": null
+    },
+    {
+      "thought": "Find the classic Russell & Norvig definition of an agent.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "Russell Norvig definition AI agent perceives environment sensors actuators"
+        }
+      },
+      "observation": "Results give the canonical Russell & Norvig (Artificial Intelligence: A Modern Approach) definition, quoted by academic course pages (Colorado State CS440, LMU): an agent is 'anything that can be viewed as perceiving its environment through sensors and acting upon that environment through actuators'."
+    },
+    {
+      "thought": "Open Wikipedia's 'Intelligent agent' to confirm the attribution to the textbook.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://en.wikipedia.org/wiki/Intelligent_agent"
+        }
+      },
+      "observation": "Wikipedia attributes the definition to Russell & Norvig's 'Artificial Intelligence: A Modern Approach' (Ch. 2). Its own phrasing is a paraphrase, so I keep the verbatim textbook sentence confirmed by the academic sources above."
+    },
+    {
+      "thought": "The two diverge on scope. Russell & Norvig count any perceive-act system as an agent (a thermostat or a fixed reflex program qualifies); Anthropic reserves 'agent' for LLM systems that autonomously direct their own control flow and explicitly excludes fixed workflows. The defining property shifts from the bare perceive-act loop to autonomous LLM self-direction. I can answer.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "Two reputable sources define 'AI agent' differently:\n(1) Russell & Norvig, 'Artificial Intelligence: A Modern Approach' (the standard AI textbook), define an agent as 'anything that can be viewed as perceiving its environment through sensors and acting upon that environment through actuators'.\n(2) Anthropic, in 'Building Effective Agents', define agents as 'systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks', as opposed to workflows, which are 'systems where LLMs and tools are orchestrated through predefined code paths'.\nOne substantive way they diverge -- the scope, i.e. what is required to count as an agent: Russell & Norvig's definition is broad and substrate-agnostic, so any system that perceives and acts qualifies, including a thermostat or a fixed reflex program. Anthropic's is narrow: it reserves 'agent' for LLM systems that autonomously direct their own control flow, and explicitly excludes fixed 'workflows'. So a predefined pipeline (or a thermostat) counts as an agent under Russell & Norvig but not under Anthropic; the defining property shifts from the bare perceive-act loop to autonomous, LLM-driven self-direction.\nSources: Russell & Norvig, 'Artificial Intelligence: A Modern Approach', Ch. 2 (verbatim definition confirmed via academic course materials, e.g. Colorado State CS440, and Wikipedia's 'Intelligent agent'); Anthropic, 'Building Effective Agents', https://www.anthropic.com/research/building-effective-agents",
+  "quality": {
+    "score": 9,
+    "reasoning": "Grounded and correct: both sources are reputable (a standard textbook and a well-known industry lab) and each definition is quoted verbatim from the source. The two genuinely diverge, and the explanation names one substantive difference -- scope / the necessary condition for being an agent -- with a concrete consequence (a thermostat or fixed workflow is an agent for Russell & Norvig but not for Anthropic). Strong method: primary Anthropic page read directly, and the textbook quote cross-checked, catching that Wikipedia paraphrases it. Genuinely multi-step and contrastive. Not a 10 only because Russell & Norvig is a print textbook with no single primary URL, so the verbatim wording rests on reputable academic secondaries rather than the book itself.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-06T20:25:54.655911Z"
+}

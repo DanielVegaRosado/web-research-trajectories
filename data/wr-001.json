@@ -1,0 +1,63 @@
+{
+  "id": "wr-001",
+  "domain": "web_research",
+  "difficulty": "easy",
+  "task": "What is the latest stable version of Python, and on what date was it released? Cite the official source.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "I need the current stable version and its release date from the official source, so I'll search python.org first.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "latest stable Python version release date",
+          "site": "python.org"
+        }
+      },
+      "observation": "Top results point to python.org/downloads and the devguide 'Status of Python versions' page. The current series is Python 3.14, and the documentation is titled 'Python 3.14.5 documentation', which signals 3.14.5 is the latest patch."
+    },
+    {
+      "thought": "The downloads page is the authoritative 'latest release' source, so I'll open it to read the exact current version and date.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://www.python.org/downloads/"
+        }
+      },
+      "observation": "The page header reads 'Download Python 3.14.5'. The release table lists Python 3.14.5 as the latest, with release date May 10, 2026."
+    },
+    {
+      "thought": "I'll confirm the exact date on the dedicated 3.14.5 release page so the citation is precise.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://www.python.org/downloads/release/python-3145/"
+        }
+      },
+      "observation": "The official release page states verbatim: 'Release date: May 10, 2026.'"
+    },
+    {
+      "thought": "Two official python.org pages agree: Python 3.14.5 is the latest stable release, dated May 10, 2026. I can answer with the citation.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "The latest stable version of Python is 3.14.5, released on May 10, 2026. Official source: the Python.org downloads page (https://www.python.org/downloads/) and its release page (https://www.python.org/downloads/release/python-3145/).",
+  "quality": {
+    "score": 9,
+    "reasoning": "Grounded and correct: every claim traces to an official python.org page. Genuinely multi-step, and it verifies the exact release date on the dedicated release page before answering, then cites both sources. Not a 10 only because the task is a simple single-fact lookup with little synthesis.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-06T16:01:55.611480Z"
+}

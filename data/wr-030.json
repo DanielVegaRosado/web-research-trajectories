@@ -1,0 +1,62 @@
+{
+  "id": "wr-030",
+  "domain": "web_research",
+  "difficulty": "hard",
+  "task": "Do Python and JavaScript provide arbitrary-precision integers by default? Identify the difference and cite the official documentation or specification for each.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "Compare each language's default integer type from authoritative references: Python's official docs and the JavaScript/ECMAScript reference.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "Python integers unlimited precision JavaScript Number IEEE 754 BigInt"
+        }
+      },
+      "observation": "Python's official docs state integers have unlimited precision; JavaScript's Number is an IEEE 754 double (MDN / ECMAScript), with a separate BigInt type for arbitrary precision. I'll quote each."
+    },
+    {
+      "thought": "Get Python's integer-precision statement from the official docs.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://docs.python.org/3/library/stdtypes.html"
+        }
+      },
+      "observation": "Python official docs (Numeric Types): 'Integers have unlimited precision.' So Python's built-in int grows as needed and computes large integers exactly by default."
+    },
+    {
+      "thought": "Get JavaScript's default numeric type and its integer limits.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number"
+        }
+      },
+      "observation": "MDN (Number): 'The JavaScript Number type is a double-precision 64-bit binary format IEEE 754 value, like double in Java or C#.' 'Integers can only be represented without loss of precision in the range -2^53 + 1 to 2^53 - 1, inclusive' (Number.MIN_SAFE_INTEGER / MAX_SAFE_INTEGER). Arbitrary-precision integers require the separate BigInt type, which 'is not designed to replace Number for everyday uses.'"
+    },
+    {
+      "thought": "So the defaults differ fundamentally: Python's default int is arbitrary precision; JavaScript's default Number is a 64-bit float that is exact only up to 2^53-1, and you must opt into BigInt for larger exact integers. The same big-integer arithmetic that is exact in Python silently loses precision in JS Number.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "They differ at the level of the default integer type. In Python, the built-in int is arbitrary precision -- the official docs state 'Integers have unlimited precision' -- so something like 2**100 is computed exactly out of the box. In JavaScript, the default numeric type is not an arbitrary-precision integer: 'The JavaScript Number type is a double-precision 64-bit binary format IEEE 754 value, like double in Java or C#', and 'Integers can only be represented without loss of precision in the range -2^53 + 1 to 2^53 - 1, inclusive' (Number.MAX_SAFE_INTEGER = 2^53 - 1). Beyond that range a Number silently loses precision; arbitrary-precision integers require the separate BigInt type, which is 'not designed to replace Number for everyday uses.' So Python gives exact big integers by default, whereas JavaScript does not -- you must opt into BigInt. Sources: Python documentation (Numeric Types, docs.python.org) and MDN's Number reference (developer.mozilla.org).",
+  "quality": {
+    "score": 8,
+    "reasoning": "Correct and grounded, with each language's behavior quoted from an authoritative reference -- Python's 'Integers have unlimited precision' from the official docs, and JavaScript's 'double-precision 64-bit binary format IEEE 754' Number with the 2^53-1 safe-integer limit (and the separate BigInt type) -- and the substantive consequence stated correctly (exact big integers in Python by default; silent precision loss in JS Number beyond 2^53-1). The minor softness keeping it from a 9 is sourcing on the JavaScript side: it is cited from MDN, an authoritative reference but not the primary ECMAScript specification, so the language-standard claim leans on documentation rather than the standard text itself.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-08T11:23:40.017028Z"
+}

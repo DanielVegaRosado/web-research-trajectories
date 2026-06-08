@@ -1,0 +1,28 @@
+# Assayo — open rubric and tooling for judging agent-trajectory quality.
+# The Python package is "trajectories" (the dataset library); "Assayo" is the project/brand.
+[project]
+name = "trajectories"
+version = "0.0.1"
+description = "Generate and quality-score realistic, multi-step web-research agent trajectories."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+# Allow importing the package from src/ without installing it.
+pythonpath = ["src"]
+testpaths = ["tests"]

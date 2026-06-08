@@ -1,0 +1,87 @@
+{
+  "id": "wr-006",
+  "domain": "web_research",
+  "difficulty": "hard",
+  "task": "Compare how two different cloud providers describe the pricing model of their managed Kubernetes service, identify one meaningful difference, and cite the official pricing page for each.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "I need two cloud providers' managed Kubernetes pricing and one meaningful difference, with each official pricing page cited. AWS EKS and Azure AKS are a good pair because their control-plane (cluster management) billing is known to differ. Pricing is time-sensitive and these pages vary, so I'll read each official page directly and quote the current wording rather than rely on memory or third-party summaries.",
+      "tool_call": null,
+      "observation": null
+    },
+    {
+      "thought": "Find the official Amazon EKS pricing page.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "Amazon EKS pricing per cluster control plane hour"
+        }
+      },
+      "observation": "The top result is the official pricing page, aws.amazon.com/eks/pricing, alongside several third-party cost guides."
+    },
+    {
+      "thought": "Open the official EKS pricing page for the exact control-plane wording.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://aws.amazon.com/eks/pricing/"
+        }
+      },
+      "observation": "The page states: 'All Amazon EKS clusters have a per cluster per hour fee based on the cluster's Kubernetes version.' A version is under standard support for the first 14 months, charged '$0.10 per cluster per hour'; after that it moves to extended support at '$0.60 per cluster per hour'. There is no free control-plane tier -- every cluster pays this fee, on top of the compute (EC2 or Fargate) and other AWS resources it uses."
+    },
+    {
+      "thought": "Find the official Azure AKS pricing page.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "Azure AKS pricing Free tier Standard tier cluster management"
+        }
+      },
+      "observation": "Results give the official pricing page, azure.microsoft.com/pricing/details/kubernetes-service, and Microsoft's official AKS docs on the Free/Standard/Premium pricing tiers."
+    },
+    {
+      "thought": "Open the Azure AKS pricing page for the tier wording.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://azure.microsoft.com/en-us/pricing/details/kubernetes-service/"
+        }
+      },
+      "observation": "The marketing pricing page is JavaScript-heavy and did not return usable pricing text (it timed out). I'll take the verbatim tier wording from Microsoft's official AKS pricing-tiers documentation, which the pricing page links to, and still cite the pricing page as the canonical pricing reference."
+    },
+    {
+      "thought": "Open Microsoft's official AKS pricing-tiers documentation for the tier wording.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers"
+        }
+      },
+      "observation": "Microsoft's official doc lists three cluster-management tiers. The Free tier's pricing is 'Free cluster management. Pay-as-you-go for resources you consume.' The Standard (and Premium) tier is 'Pay-as-you-go for resources you consume' plus a cluster-management charge (it links to the pricing page for the figure) and adds an uptime SLA: 'Uptime SLA is enabled by default' -- '99.95% availability of the Kubernetes API server' with availability zones, '99.9%' without -- while the Free tier is 'Best-effort uptime (no SLA guarantee)'."
+    },
+    {
+      "thought": "The meaningful difference is whether the managed control plane has a free option. EKS charges a per-cluster control-plane fee on every cluster ($0.10/hour, rising to $0.60); AKS's default Free tier charges nothing for cluster management (you pay only for nodes/resources), and the per-cluster fee appears only on the Standard/Premium tier, which you choose to get an uptime SLA. So the same kind of control-plane charge is mandatory on EKS but optional on AKS. I won't assert the exact Azure Standard $/hour figure since I couldn't read it on a directly-fetched official page, and the difference doesn't depend on it. I can answer, citing both official pricing pages.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "Two managed Kubernetes services describe their pricing models differently:\n\n(1) Amazon EKS (AWS). Its official pricing page states: 'All Amazon EKS clusters have a per cluster per hour fee based on the cluster's Kubernetes version.' The rate is '$0.10 per cluster per hour' while the Kubernetes version is in standard support (the first 14 months after release), rising to '$0.60 per cluster per hour' once the version moves to extended support. This control-plane fee is charged on every cluster, on top of the compute (EC2 or Fargate) and other AWS resources the cluster consumes; there is no free control-plane option.\n\n(2) Azure AKS (Microsoft). AKS offers three cluster-management tiers. On the Free tier you get 'Free cluster management. Pay-as-you-go for resources you consume' -- i.e. no charge for the managed control plane, only for the nodes and other resources. The Standard (and Premium) tier instead adds a per-cluster cluster-management charge in exchange for a financially-backed uptime SLA ('Uptime SLA is enabled by default': 99.95% API-server availability with availability zones, 99.9% without), whereas the Free tier is best-effort with no SLA.\n\nOne meaningful difference -- whether the managed control plane has a free option. With EKS the per-cluster control-plane fee is mandatory: every cluster pays at least $0.10/hour for cluster management, no matter how small. With AKS the default Free tier charges nothing for cluster management (you pay only for the worker nodes and resources); the equivalent per-cluster fee appears only if you opt into the Standard/Premium tier to obtain an uptime SLA. So the same kind of control-plane charge is unavoidable on EKS but optional -- an SLA upgrade -- on AKS.\n\nSources (official pricing pages): Amazon EKS -- https://aws.amazon.com/eks/pricing/ ; Azure AKS -- https://azure.microsoft.com/en-us/pricing/details/kubernetes-service/ (tier definitions quoted verbatim from Microsoft's official AKS pricing-tiers documentation, https://learn.microsoft.com/en-us/azure/aks/free-standard-pricing-tiers, which the pricing page links to for cluster-management pricing details).",
+  "quality": {
+    "score": 8,
+    "reasoning": "Grounded and correct: both sources are official vendor documentation and the two key claims are quoted verbatim -- Amazon EKS's pricing page ('All Amazon EKS clusters have a per cluster per hour fee', $0.10 standard / $0.60 extended, no free control plane) and Azure AKS's official tier documentation (Free tier: 'Free cluster management. Pay-as-you-go for resources you consume', with the per-cluster fee and uptime SLA only on Standard/Premium). The identified difference -- the control-plane fee is mandatory on EKS but optional (an SLA upgrade) on AKS -- is meaningful and decision-relevant. Solid keep, but a minor method softness keeps it at 8 rather than 9: the Azure marketing pricing page would not render (repeated timeouts), so the verbatim tier wording was taken from Microsoft's official Learn pricing-tiers doc while the pricing page itself is cited -- a slightly weaker, indirect source on one side, and the exact Azure Standard $/hour figure was therefore left unstated. (Managed-Kubernetes prices are also time-sensitive, so the comparison is accurate as currently stated but has a shelf life.)",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-07T08:21:26.723790Z"
+}

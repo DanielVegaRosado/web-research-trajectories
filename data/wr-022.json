@@ -1,0 +1,62 @@
+{
+  "id": "wr-022",
+  "domain": "web_research",
+  "difficulty": "hard",
+  "task": "Identify one substantive difference between the GNU GPL version 3 and the MIT license, and cite the official text of each.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "I want one clear, substantive difference grounded in both official license texts, not a blog summary. The canonical contrast is copyleft versus permissive.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "GPLv3 vs MIT license difference copyleft permissive patent"
+        }
+      },
+      "observation": "The canonical difference is copyleft (GPLv3) versus permissive (MIT). Authoritative texts are the GNU GPLv3 and the MIT license, both published by the Open Source Initiative; I'll quote each."
+    },
+    {
+      "thought": "Get the MIT grant and its only condition verbatim.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://opensource.org/license/mit"
+        }
+      },
+      "observation": "MIT License (OSI): 'Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software', with the sole condition that 'The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.' It imposes no copyleft and contains no explicit patent grant."
+    },
+    {
+      "thought": "Get GPLv3's copyleft requirement, and its patent clause, verbatim.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://opensource.org/license/gpl-3-0"
+        }
+      },
+      "observation": "GNU GPLv3, Section 5(c): 'You must license the entire work, as a whole, under this License to anyone who comes into possession of a copy.' Section 11 additionally grants a patent license: 'Each contributor grants you a non-exclusive, worldwide, royalty-free patent license under the contributor's essential patent claims ...'"
+    },
+    {
+      "thought": "Clear substantive difference: GPLv3 is strong copyleft -- a conveyed modified work must itself be GPLv3 -- while MIT is permissive and lets modifications be relicensed, even into proprietary software. A second difference: GPLv3 grants an express patent license; MIT is silent on patents.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "One substantive difference is copyleft versus permissive licensing. The GNU GPLv3 is a strong copyleft license: when you convey a modified version, Section 5(c) requires that 'You must license the entire work, as a whole, under this License to anyone who comes into possession of a copy' -- so derivative works must themselves be GPLv3 and provide their source. The MIT license is permissive: it grants permission 'to deal in the Software without restriction, including ... to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies', with the only condition being that 'The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.' MIT therefore lets you incorporate the code into proprietary, closed-source products, which GPLv3's copyleft forbids. (A related second difference: GPLv3 includes an express patent grant -- Section 11, 'Each contributor grants you a non-exclusive, worldwide, royalty-free patent license ...' -- whereas the MIT license contains no explicit patent clause.) Sources: the GNU GPLv3 text (opensource.org/license/gpl-3-0) and the MIT license text (opensource.org/license/mit).",
+  "quality": {
+    "score": 9,
+    "reasoning": "Correct, multi-step, and grounded in both official license texts (as published by the Open Source Initiative), with the decisive clauses quoted verbatim: GPLv3 Section 5(c) ('You must license the entire work, as a whole, under this License ...') for copyleft, and the MIT grant ('to deal in the Software without restriction ...') with its single attribution condition for permissiveness. The headline difference -- strong copyleft versus permissive -- is directly evidenced rather than synthesized, both are cited, and the secondary patent-grant point is supported by GPLv3 Section 11. The only thing short of 10 is an inherent ceiling: the secondary observation that MIT lacks a patent grant is a negative/absence claim, which can never be proven as tightly as a positive quote.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-08T11:03:55.952334Z"
+}

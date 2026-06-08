@@ -1,0 +1,62 @@
+{
+  "id": "wr-014",
+  "domain": "web_research",
+  "difficulty": "hard",
+  "task": "Identify one substantive difference between the TLS 1.2 (RFC 5246) and TLS 1.3 (RFC 8446) handshakes, and cite both specifications.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "I want one substantive handshake difference, grounded in both primary RFCs. Start by locating them.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "TLS 1.3 handshake round trips RFC 8446 vs TLS 1.2 RFC 5246"
+        }
+      },
+      "observation": "RFC 8446 (TLS 1.3) restructured the handshake and added 0-RTT; it is widely described as 1-RTT versus TLS 1.2's 2-RTT full handshake (RFC 5246)."
+    },
+    {
+      "thought": "Get the TLS 1.3 changes from RFC 8446.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://www.rfc-editor.org/rfc/rfc8446.html"
+        }
+      },
+      "observation": "RFC 8446, Section 1.2 'Major Differences from TLS 1.2': 'A zero round-trip time (0-RTT) mode was added, saving a round trip at connection setup for some application data, at the cost of certain security properties.' and 'The handshake state machine has been significantly restructured ... remove superfluous messages such as ChangeCipherSpec.' Section 2: 'Application Data MUST NOT be sent prior to sending the Finished message' -- the full handshake completes in one round trip."
+    },
+    {
+      "thought": "Get the TLS 1.2 full-handshake flow from RFC 5246 to establish its round-trip count.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://www.rfc-editor.org/rfc/rfc5246.html"
+        }
+      },
+      "observation": "RFC 5246, Section 7.3 full handshake: ClientHello -> ServerHello/Certificate/ServerHelloDone -> ClientKeyExchange/ChangeCipherSpec/Finished -> server ChangeCipherSpec/Finished; only then 'the handshake is complete, and the client and server may begin to exchange application layer data' -- i.e., two round trips before application data."
+    },
+    {
+      "thought": "Clear difference: TLS 1.2's full handshake needs two round trips before application data; TLS 1.3 reduces it to one, and adds an optional 0-RTT mode that TLS 1.2 lacks.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "One substantive difference is handshake latency (round trips). Under TLS 1.2 (RFC 5246, Section 7.3), the full handshake takes two round trips before the client can send application data: ClientHello <-> ServerHello...ServerHelloDone, then ClientKeyExchange/Finished <-> server Finished, after which 'the client and server may begin to exchange application layer data.' TLS 1.3 (RFC 8446) restructures the handshake to complete in one round trip -- application data follows the client's Finished -- and additionally adds a 0-RTT mode: 'A zero round-trip time (0-RTT) mode was added, saving a round trip at connection setup for some application data, at the cost of certain security properties.' TLS 1.2 has no 0-RTT equivalent. Net effect: TLS 1.3 cuts a full round trip off connection setup (2-RTT to 1-RTT, with optional 0-RTT). Sources: RFC 5246 (TLS 1.2) and RFC 8446 (TLS 1.3).",
+  "quality": {
+    "score": 8,
+    "reasoning": "A correct, well-structured comparison drawn from both primary specifications, with the 0-RTT change quoted verbatim from RFC 8446 and the TLS 1.2 message flow taken from RFC 5246 Section 7.3, both cited. The minor softness keeping it from a 9 is that the headline round-trip counts (2-RTT for TLS 1.2, 1-RTT for TLS 1.3) are synthesized from the specs' message flows and the '0-RTT saves a round trip' wording rather than each being a single verbatim 'N round trips' statement in the RFCs.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-07T18:15:52.318081Z"
+}

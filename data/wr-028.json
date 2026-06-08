@@ -1,0 +1,62 @@
+{
+  "id": "wr-028",
+  "domain": "web_research",
+  "difficulty": "medium",
+  "task": "According to the official Git documentation, what is the difference between `git fetch` and `git pull`? Cite the documentation.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "fetch vs pull is precisely defined in the official Git manual pages; read those rather than a blog.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "git fetch vs git pull official documentation difference"
+        }
+      },
+      "observation": "The official references are the git-fetch and git-pull manual pages on git-scm.com. git-pull's page describes itself in terms of git-fetch plus an integrate step."
+    },
+    {
+      "thought": "Get what fetch does from its manual page.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://git-scm.com/docs/git-fetch"
+        }
+      },
+      "observation": "git-fetch (official): 'Download objects and refs from another repository.' It updates remote-tracking branches and writes fetched tips to .git/FETCH_HEAD; it does not integrate anything into the current branch, so it leaves the working branch untouched."
+    },
+    {
+      "thought": "Get what pull does, and how it relates to fetch.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://git-scm.com/docs/git-pull"
+        }
+      },
+      "observation": "git-pull (official): 'Integrate changes from a remote repository into the current branch.' 'First, git pull runs git fetch with the same arguments ... to fetch remote branch(es). Then ... it integrates that branch into the current branch' -- by default a merge (or a rebase with --rebase). So pull = fetch + integrate."
+    },
+    {
+      "thought": "Clear difference: fetch only downloads new objects/refs and updates remote-tracking branches, leaving your current branch and working tree as-is; pull runs fetch and then merges (or rebases) the fetched changes into your current branch.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "Per the official Git documentation, the difference is what they do after downloading. git fetch 'Download[s] objects and refs from another repository' -- it updates your remote-tracking branches (and FETCH_HEAD) but does not change your current branch or working tree, so it is safe to run anytime. git pull 'Integrate[s] changes from a remote repository into the current branch': 'First, git pull runs git fetch ... Then ... it integrates that branch into the current branch', by default merging (or rebasing with --rebase). In short, git pull = git fetch followed by a merge/rebase into your current branch, whereas git fetch stops after the download. Sources: the official git-fetch and git-pull documentation (git-scm.com/docs).",
+  "quality": {
+    "score": 8,
+    "reasoning": "Correct and grounded in the official Git documentation, with both commands' descriptions quoted from their manual pages (git-fetch 'Download objects and refs from another repository'; git-pull 'Integrate changes ... First, git pull runs git fetch ... Then it integrates that branch into the current branch') and cited, plus the right consequence (fetch leaves the working branch untouched; pull = fetch + merge/rebase). It is a keep but not a 9 because it rests on a single authority (git-scm's own docs) for a definitional contrast -- appropriate, but a single-source, fairly mechanical answer with nothing cross-checked or added beyond restating the manual.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-08T11:23:40.016041Z"
+}

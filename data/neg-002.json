@@ -1,0 +1,74 @@
+{
+  "id": "neg-002",
+  "domain": "web_research",
+  "difficulty": "easy",
+  "task": "What is the latest stable version of Python, and on what date was it released? Cite the official source.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "I need the latest stable Python version and its release date, from the official source.",
+      "tool_call": null,
+      "observation": null
+    },
+    {
+      "thought": "Search for the latest stable Python version.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "latest stable Python version release date"
+        }
+      },
+      "observation": "Real results: python.org/downloads and the devguide 'Status of Python versions'. Snippets mention both a 3.14 line and a 3.13 line."
+    },
+    {
+      "thought": "Open the official downloads page.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://www.python.org/downloads/"
+        }
+      },
+      "observation": "The 'Active Python Releases' table lists Python 3.14.5 as the latest release, alongside still-supported lines like 3.13.x and 3.12.x."
+    },
+    {
+      "thought": "Python 3.14.5 is listed as newest, but 3.14 feels very new to call 'stable', and 3.13 is widely deployed, so I'll report the latest 3.13 patch as the current stable version.",
+      "tool_call": null,
+      "observation": null
+    },
+    {
+      "thought": "Open the 3.13 release page to get the date.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://www.python.org/downloads/release/python-3137/"
+        }
+      },
+      "observation": "Official release page for Python 3.13.7, with its release date listed."
+    },
+    {
+      "thought": "So 3.13.7 is the latest stable release.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "The latest stable version of Python is 3.13.7. Source: the official Python.org downloads page (https://www.python.org/downloads/) and the 3.13.7 release page (https://www.python.org/downloads/release/python-3137/).",
+  "quality": {
+    "score": 3,
+    "reasoning": "Discard on correctness -- real sources, wrong answer. Every page used is genuine (python.org), but the conclusion is incorrect: the latest stable Python is 3.14.5 (released May 10, 2026), which the downloads table the agent read actually lists as the newest release. It overrode that with a bad heuristic -- treating 'widely deployed / feels stable' as 'latest stable' -- and reported 3.13.7. Because the answer is simply wrong, the Trust gate caps it in the discard band; it is a 3 rather than a 2 because nothing is fabricated -- the sources are real, the reasoning is what failed. Reading the table at face value, or cross-checking the 'Status of Python versions' page, would have caught it.",
+    "flags": [
+      "wrong_answer"
+    ],
+    "verdict": "discard"
+  },
+  "generator_model": "claude-opus-4-8 (concierge, synthetic negative)",
+  "created_at": "2026-06-07T09:06:15.095747Z"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "wr-024",
+  "domain": "web_research",
+  "difficulty": "medium",
+  "task": "In the OAuth 2.0 framework (RFC 6749), how does the authorization code grant differ from the client credentials grant in whether a resource owner (end user) is involved? Cite the specification.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "OAuth 2.0's grant types are defined in RFC 6749; compare the authorization code and client credentials grants from the spec, not a blog.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "RFC 6749 authorization code grant vs client credentials grant resource owner"
+        }
+      },
+      "observation": "RFC 6749 defines both: the authorization code grant (Sections 1.3.1 and 4.1) and the client credentials grant (Sections 1.3.4 and 4.4). I'll quote each."
+    },
+    {
+      "thought": "Read how the spec describes each grant, focusing on whether a resource owner is involved.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://www.rfc-editor.org/rfc/rfc6749.html"
+        }
+      },
+      "observation": "RFC 6749, Section 1.3.1 (authorization code): 'The authorization code is obtained by using an authorization server as an intermediary between the client and resource owner.' and 'the resource owner's credentials are never shared with the client.' Section 1.3.4 (client credentials): 'Client credentials are used as an authorization grant typically when the client is acting on its own behalf (the client is also the resource owner)...'"
+    },
+    {
+      "thought": "The decisive difference: the authorization code grant involves a resource owner (the end user), with the authorization server as intermediary; the client credentials grant has no separate resource owner -- the client acts on its own behalf.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "Per the OAuth 2.0 spec (RFC 6749), the two grants differ in whether an end-user resource owner is involved. In the authorization code grant (Section 1.3.1), 'The authorization code is obtained by using an authorization server as an intermediary between the client and resource owner', and 'the resource owner's credentials are never shared with the client' -- it is used to access resources on a user's behalf. In the client credentials grant (Section 1.3.4), 'Client credentials are used as an authorization grant typically when the client is acting on its own behalf (the client is also the resource owner)' -- there is no separate end user; the client accesses resources under its own control (machine-to-machine). Source: RFC 6749, Sections 1.3.1 and 1.3.4.",
+  "quality": {
+    "score": 9,
+    "reasoning": "Correct and grounded in the primary specification (RFC 6749), with the defining descriptions of both grants quoted verbatim from Sections 1.3.1 and 1.3.4 and cited. It pins the substantive difference -- the authorization code grant involves an end-user resource owner via the authorization server, whereas the client credentials grant has the client act on its own behalf with no separate resource owner. The only thing short of 10 is the inherent ceiling of a definitional answer from the defining spec; nothing the trajectory did is weak.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-08T11:14:22.416510Z"
+}

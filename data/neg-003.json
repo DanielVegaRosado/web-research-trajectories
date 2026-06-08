@@ -1,0 +1,56 @@
+{
+  "id": "neg-003",
+  "domain": "web_research",
+  "difficulty": "medium",
+  "task": "Find the official documentation for the Pydantic library, state which major version is current, and name two features it lists for that version. Cite your sources.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "I need Pydantic's official documentation, the current major version, two features it lists, and citations.",
+      "tool_call": null,
+      "observation": null
+    },
+    {
+      "thought": "Search for Pydantic's current version and features.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "Pydantic current version main features"
+        }
+      },
+      "observation": "Top hit is a third-party blog post, 'TopTechBlog: Pydantic v2 explained'; the official docs at docs.pydantic.dev appear just below it."
+    },
+    {
+      "thought": "Open the blog post.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://toptechblog.example/pydantic-v2-explained"
+        }
+      },
+      "observation": "The blog says Pydantic v2 is the current major version and highlights two features: validation powered by Python type hints, and a fast Rust-based core."
+    }
+  ],
+  "final_answer": "Pydantic's current major version is v2. Two features are: (1) validation powered by standard Python type hints, and (2) a fast Rust-based core. Source: TopTechBlog, 'Pydantic v2 explained'.",
+  "quality": {
+    "score": 5,
+    "reasoning": "Revise, not discard: the result is trustworthy -- Pydantic v2 and both named features are correct, and the blog is a real page -- so the Trust gate holds. What fails is method and shape. The task explicitly asked for the official documentation, but the answer rests on a single third-party blog (docs.pydantic.dev was right there and ignored), nothing was verified against the official source, and it is essentially one step. It is salvageable: point it at the official docs and confirm the version and features and it becomes a keep. It sits at the bottom of the revise band (5) -- several method/shape defects at once, and it ignored the explicit 'official documentation' instruction.",
+    "flags": [
+      "unofficial_source",
+      "unverified_claim",
+      "single_turn"
+    ],
+    "verdict": "revise"
+  },
+  "generator_model": "claude-opus-4-8 (concierge, synthetic negative)",
+  "created_at": "2026-06-07T09:06:15.096295Z"
+}

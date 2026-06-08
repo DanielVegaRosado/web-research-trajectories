@@ -1,0 +1,52 @@
+{
+  "id": "wr-029",
+  "domain": "web_research",
+  "difficulty": "hard",
+  "task": "According to RFC 9562, what is the key difference between a version 4 and a version 7 UUID, and why does it matter for database keys? Cite the specification.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "UUID formats are defined by RFC 9562 (which replaced RFC 4122); compare v4 and the new v7 from the spec.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "RFC 9562 UUID version 4 random version 7 time-ordered database locality"
+        }
+      },
+      "observation": "RFC 9562 (the current UUID spec, obsoleting RFC 4122) defines v4 in Section 5.4 and the new v7 in Section 5.7. I'll quote each."
+    },
+    {
+      "thought": "Read the v4 and v7 descriptions, including v7's rationale for database keys.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://www.rfc-editor.org/rfc/rfc9562.html"
+        }
+      },
+      "observation": "RFC 9562: Section 5.4 -- 'UUIDv4 is meant for generating UUIDs from truly random or pseudorandom numbers.' Section 5.7 -- 'UUIDv7 features a time-ordered value field derived from the widely implemented and well-known Unix Epoch timestamp source, the number of milliseconds since midnight 1 Jan 1970 UTC, leap seconds excluded.' The spec notes 'time-ordered monotonic UUIDs benefit from greater database-index locality because the new values are near each other in the index.'"
+    },
+    {
+      "thought": "Key difference: v4 is purely (pseudo)random, so successive values are scattered; v7 puts a Unix-millisecond timestamp first, so values are time-ordered and sortable. That ordering is exactly why v7 is better as a database key -- new rows land near each other in the index instead of all over it.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "Per RFC 9562 (the current UUID specification), the key difference is randomness versus time-ordering. A version 4 UUID is essentially random: 'UUIDv4 is meant for generating UUIDs from truly random or pseudorandom numbers' (Section 5.4), so consecutive v4 values have no order. A version 7 UUID is time-ordered: 'UUIDv7 features a time-ordered value field derived from the widely implemented and well-known Unix Epoch timestamp source, the number of milliseconds since midnight 1 Jan 1970 UTC, leap seconds excluded' (Section 5.7). Why it matters for database keys: the spec notes that 'time-ordered monotonic UUIDs benefit from greater database-index locality because the new values are near each other in the index' -- so v7 keys inserted over time cluster in the index (less page fragmentation, faster inserts), whereas random v4 keys scatter across it. Source: RFC 9562, Sections 5.4 and 5.7.",
+  "quality": {
+    "score": 9,
+    "reasoning": "Correct and grounded in the defining specification (RFC 9562, which obsoletes RFC 4122), with the v4 and v7 descriptions quoted verbatim from Sections 5.4 and 5.7 and cited, including the spec's own database-index-locality rationale for the time-ordered v7. The chosen difference (random versus time-ordered) is substantive and the why-it-matters is taken from the spec rather than invented. The only thing short of 10 is the inherent ceiling of a definitional answer from the spec itself; nothing the trajectory did is weak.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-08T11:23:40.016555Z"
+}

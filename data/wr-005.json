@@ -1,0 +1,97 @@
+{
+  "id": "wr-005",
+  "domain": "web_research",
+  "difficulty": "hard",
+  "task": "Using the official Model Context Protocol (MCP) specification and one independent explainer article, identify one detail the explainer describes that the spec does not explicitly state. Cite both.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "I need the official MCP specification and one independent explainer, then one detail the explainer states that the spec does not. A formal protocol spec and a tutorial often motivate the same thing differently, so I'll compare how each frames MCP. Because this is an absence claim, I'll read the normative spec pages directly rather than trust snippets.",
+      "tool_call": null,
+      "observation": null
+    },
+    {
+      "thought": "Find the official MCP specification.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "Model Context Protocol official specification architecture"
+        }
+      },
+      "observation": "Top result is the official specification at modelcontextprotocol.io (the architecture page, version 2025-11-25). The same search also surfaces independent explainers -- the Hugging Face MCP Course, Phil Schmid's overview, and several blog posts."
+    },
+    {
+      "thought": "Open the spec's architecture page to see how it describes and motivates MCP.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://modelcontextprotocol.io/specification/2025-11-25/architecture"
+        }
+      },
+      "observation": "The architecture page defines a client-host-server design built on JSON-RPC: the host coordinates clients, each client holds a 1:1 stateful session with a server, and servers expose resources, tools and prompts. It motivates this as letting users 'integrate AI capabilities across applications while maintaining clear security boundaries and isolating concerns', plus design principles (servers easy to build, composable, isolated) and capability negotiation. No 'M×N'/'N×M' framing and no USB-C analogy appear."
+    },
+    {
+      "thought": "Open the specification overview to check its introductory motivation.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://modelcontextprotocol.io/specification/2025-11-25"
+        }
+      },
+      "observation": "The overview introduces MCP as 'an open protocol that enables seamless integration between LLM applications and external data sources and tools' and 'a standardized way to connect LLMs with the context they need'. Its one analogy is to the Language Server Protocol: 'MCP takes some inspiration from the Language Server Protocol ... MCP standardizes how to integrate additional context and tools into the ecosystem of AI applications.' Again no M×N quantification and no USB-C analogy."
+    },
+    {
+      "thought": "So the normative spec motivates MCP qualitatively -- a standardized connection, an LSP analogy, security and composability -- and never quantifies an integration problem. Now I'll read an independent explainer and see what extra framing it adds.",
+      "tool_call": null,
+      "observation": null
+    },
+    {
+      "thought": "Open the Hugging Face MCP Course key-concepts page as the independent explainer.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://huggingface.co/learn/mcp-course/unit1/key-concepts"
+        }
+      },
+      "observation": "The Hugging Face MCP Course ('Key Concepts') frames MCP through an explicit count: 'The M×N Integration Problem refers to the challenge of connecting M different AI applications to N different external tools or data sources without a standardized approach', and 'MCP transforms this into an M+N problem by providing a standard interface: each AI application implements the client side of MCP once, and each tool/data source implements the server side once.' It also calls MCP the 'USB-C for AI applications'."
+    },
+    {
+      "thought": "Two candidate details the explainer adds: the 'USB-C for AI' analogy and the M×N -> M+N framing. The USB-C analogy is suspect as a gap -- it may appear in MCP's own materials too. I'll check the official intro before claiming either is unique to the explainer.",
+      "tool_call": null,
+      "observation": null
+    },
+    {
+      "thought": "Open the official MCP intro page to test the USB-C analogy and the M×N framing.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://modelcontextprotocol.io/docs/getting-started/intro"
+        }
+      },
+      "observation": "The official MCP intro page itself says 'Think of MCP like a USB-C port for AI applications', so the USB-C analogy is not unique to the explainer. The same page motivates MCP qualitatively ('build once and integrate everywhere') but never states an M×N problem or an M+N reduction."
+    },
+    {
+      "thought": "I drop USB-C as a false gap. The defensible detail the explainer states and the specification does not is the explicit M×N -> M+N combinatorial framing: the explainer quantifies the motivation (M×N bespoke integrations collapsing to M+N), while the spec and the official intro express only the qualitative idea ('standardized way to connect', 'build once and integrate everywhere'). I can answer, scoping the absence to the spec pages I read and noting the underlying idea is qualitatively present.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "Independent explainer: the Hugging Face MCP Course (Unit 1, 'Key Concepts'). It frames MCP's value through an explicit combinatorial argument: it defines 'The M×N Integration Problem [as] the challenge of connecting M different AI applications to N different external tools or data sources without a standardized approach', and states that 'MCP transforms this into an M+N problem by providing a standard interface: each AI application implements the client side of MCP once, and each tool/data source implements the server side once.'\n\nOne detail the explainer describes that the official specification does not explicitly state: this M×N -> M+N combinatorial framing. The official MCP specification motivates MCP only qualitatively -- the specification overview calls MCP 'an open protocol that enables seamless integration between LLM applications and external data sources and tools' and 'a standardized way to connect LLMs with the context they need', and its one analogy is to the Language Server Protocol; the architecture page motivates the design via security boundaries, isolation and composability. None of the normative spec pages I read state that integrations scale as M×N or that MCP reduces them to M+N. (The closest the official material comes is the non-normative intro page's 'build once and integrate everywhere', which still does not quantify the problem as M×N/M+N.)\n\nNote on method: the explainer also calls MCP 'the USB-C for AI', but that is not a real gap -- MCP's own official intro page itself says 'Think of MCP like a USB-C port for AI applications', so the analogy is not unique to the explainer. The M×N -> M+N framing is, which is why it is the defensible answer.\n\nSources: official specification -- https://modelcontextprotocol.io/specification/2025-11-25 and https://modelcontextprotocol.io/specification/2025-11-25/architecture ; independent explainer -- Hugging Face MCP Course, 'Key Concepts': https://huggingface.co/learn/mcp-course/unit1/key-concepts",
+  "quality": {
+    "score": 9,
+    "reasoning": "Grounded and correct: both sources are real and quoted verbatim, and the specification was checked on its overview and architecture pages plus the official intro. Strong method: the primary normative spec was read directly, the candidate detail was verified in the explainer itself, and a tempting false gap (the 'USB-C for AI' analogy) was caught and rejected because MCP's own intro page uses it too. Genuinely multi-step gap detection, both sources cited, and no agent-side softness to fault. Short of 10 only because of an inherent ceiling of the task: the core finding is a negative/absence claim -- that the specification does not state the M×N->M+N framing -- which cannot be proven across every line of a multi-page spec, and the anchor table treats a negative/absence claim as a 9-level ceiling. (The underlying idea is present qualitatively in the official material; only the explicit M×N->M+N quantification is absent.)",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-07T08:13:21.238351Z"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "wr-015",
+  "domain": "web_research",
+  "difficulty": "easy",
+  "task": "What is the latest Long Term Support (LTS) release of Ubuntu, and what is its codename? Cite the official source.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "I need the current Ubuntu LTS, not an interim release. Search first, then confirm on Canonical's own release list.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "latest Ubuntu LTS release version codename 2026"
+        }
+      },
+      "observation": "Results point to Ubuntu 26.04 LTS, codename 'Resolute Raccoon', released April 2026, with the authoritative list at releases.ubuntu.com. Earlier LTS releases are 24.04 (Noble Numbat) and 22.04 (Jammy Jellyfish)."
+    },
+    {
+      "thought": "releases.ubuntu.com is Canonical's official release list -- the primary source for which LTS is current.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://releases.ubuntu.com/"
+        }
+      },
+      "observation": "The official list shows, at the top of Standard Support: 'Ubuntu 26.04 LTS (Resolute Raccoon)', above 'Ubuntu 24.04.4 LTS (Noble Numbat)' and 'Ubuntu 22.04.5 LTS (Jammy Jellyfish)'. So 26.04 LTS is the newest LTS."
+    },
+    {
+      "thought": "Confirm it is a GA release (not a pre-release) and get the exact release date from the official release notes.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://documentation.ubuntu.com/release-notes/26.04/"
+        }
+      },
+      "observation": "The official release notes confirm 'Ubuntu 26.04 LTS (Resolute Raccoon)', released '23 April 2026'."
+    },
+    {
+      "thought": "Two official Canonical sources agree: the current LTS is 26.04 'Resolute Raccoon', released 23 April 2026.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "The latest Long Term Support (LTS) release of Ubuntu is Ubuntu 26.04 LTS, codename 'Resolute Raccoon', released on 23 April 2026. It sits at the top of Canonical's official release list, ahead of the previous LTS releases 24.04 LTS (Noble Numbat) and 22.04 LTS (Jammy Jellyfish). Sources: the official Ubuntu release list (releases.ubuntu.com) and the official Ubuntu 26.04 LTS release notes (documentation.ubuntu.com/release-notes/26.04/).",
+  "quality": {
+    "score": 9,
+    "reasoning": "Correct and grounded in two official Canonical sources -- the release list at releases.ubuntu.com and the 26.04 LTS release notes -- with the version, codename ('Resolute Raccoon') and GA date (23 April 2026) all verified verbatim, and the answer placed correctly above the prior LTS releases. The only thing short of a 10 is inherent to the question: 'latest LTS' is time-relative -- this answer is current as of June 2026 but a future LTS will eventually supersede it.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-08T10:55:07.866676Z"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "wr-020",
+  "domain": "web_research",
+  "difficulty": "medium",
+  "task": "Which password hashing algorithm does OWASP currently recommend as the first choice for storing passwords, and what configuration parameters does it recommend for it? Cite the official OWASP guidance.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "Password storage best practice changes over time, so I want OWASP's current cheat sheet -- the authoritative guidance -- not an old blog.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "OWASP password storage cheat sheet recommended hashing algorithm Argon2id"
+        }
+      },
+      "observation": "The authority is the OWASP Password Storage Cheat Sheet (cheatsheetseries.owasp.org), which gives a current first-choice algorithm and its parameters."
+    },
+    {
+      "thought": "Read the current first-choice recommendation and its parameters.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+        }
+      },
+      "observation": "OWASP Password Storage Cheat Sheet: 'Use Argon2id with a minimum configuration of 19 MiB of memory, an iteration count of 2, and 1 degree of parallelism' (m=19456, t=2, p=1). Fallbacks in order: 'If Argon2id is not available, use scrypt with a minimum CPU/memory cost parameter of (2^17), a minimum block size of 8 (1024 bytes), and a parallelization parameter of 1'; then bcrypt with 'a work factor of 10 or more and with a password limit of 72 bytes'; and where FIPS-140 compliance is required, 'PBKDF2 with a work factor of 600,000 or more' using HMAC-SHA-256."
+    },
+    {
+      "thought": "First choice is Argon2id with the stated parameters; the others are conditional fallbacks. That answers the question with OWASP's current figures.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "OWASP's Password Storage Cheat Sheet recommends Argon2id as the first choice for hashing stored passwords: 'Use Argon2id with a minimum configuration of 19 MiB of memory, an iteration count of 2, and 1 degree of parallelism' (i.e. m=19456 KiB, t=2, p=1). If Argon2id is unavailable it recommends, in order, scrypt ('a minimum CPU/memory cost parameter of (2^17), a minimum block size of 8 (1024 bytes), and a parallelization parameter of 1'), then bcrypt ('a work factor of 10 or more and ... a password limit of 72 bytes'), and PBKDF2 ('a work factor of 600,000 or more' with HMAC-SHA-256) where FIPS-140 compliance is required. Source: OWASP Password Storage Cheat Sheet (cheatsheetseries.owasp.org).",
+  "quality": {
+    "score": 8,
+    "reasoning": "Correct and grounded in the authoritative source for this question -- the OWASP Password Storage Cheat Sheet -- with the first-choice algorithm (Argon2id) and its exact parameters quoted verbatim, plus the conditional fallbacks, and cited. It is a keep but not a 9 for two related reasons: the recommendation rests on a single source with no independent corroboration (it could have been cross-checked against, e.g., RFC 9106 or NIST SP 800-63B), and the specific parameters are inherently time-sensitive guidance that OWASP revises as hardware improves -- a minor softness rather than anything wrong.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-08T11:03:55.950917Z"
+}

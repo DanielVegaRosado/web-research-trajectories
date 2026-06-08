@@ -1,0 +1,62 @@
+{
+  "id": "wr-011",
+  "domain": "web_research",
+  "difficulty": "easy",
+  "task": "What is the default TCP port that a Redis server listens on? Cite the official documentation.",
+  "available_tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web for a query and return result titles, URLs and short snippets."
+    },
+    {
+      "name": "open_url",
+      "description": "Fetch the readable text of a web page given its URL."
+    }
+  ],
+  "steps": [
+    {
+      "thought": "The default Redis port is a static fact with one authoritative owner -- the official Redis docs. Search for them.",
+      "tool_call": {
+        "tool": "web_search",
+        "arguments": {
+          "query": "Redis default port official documentation"
+        }
+      },
+      "observation": "redis.io (official) is the source: the default port is 6379, configurable via redis.conf. Also various third-party guides."
+    },
+    {
+      "thought": "Read the official redis.io documentation for the default port.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://redis.io/docs/latest/develop/tools/cli/"
+        }
+      },
+      "observation": "Official redis.io docs: 'By default, redis-cli connects to the server at the address 127.0.0.1 with port 6379.' Options list: '-p <port>: Server port (default: 6379).'"
+    },
+    {
+      "thought": "Corroborate with the official configuration docs and how to change it.",
+      "tool_call": {
+        "tool": "open_url",
+        "arguments": {
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/config/"
+        }
+      },
+      "observation": "Redis configuration docs: the server is configured via redis.conf; examples use port 6379, and the port can be changed with the port directive or --port 6380. Points to the self-documented redis.conf shipped with Redis."
+    },
+    {
+      "thought": "The official docs state the default port is 6379, configurable via the port directive.",
+      "tool_call": null,
+      "observation": null
+    }
+  ],
+  "final_answer": "A Redis server listens on TCP port 6379 by default. The official Redis documentation states it directly -- 'By default, redis-cli connects to the server at the address 127.0.0.1 with port 6379' -- and the redis-cli '-p' option is documented as 'Server port (default: 6379).' The port is configurable via the port directive in redis.conf (or --port on the command line). Source: official Redis documentation (redis.io).",
+  "quality": {
+    "score": 8,
+    "reasoning": "Correct and taken straight from the official Redis documentation, which states the default port (6379) explicitly, with a second official page (the configuration docs) corroborating it and showing how to change it. Multi-step and cited. The minor softness keeping it from a 9 is that both confirmations come from redis.io itself -- no independent cross-check (such as the IANA port registry, which also assigns 6379 to Redis) was done.",
+    "flags": [],
+    "verdict": "keep"
+  },
+  "generator_model": "claude-opus-4-8 (concierge)",
+  "created_at": "2026-06-07T18:15:52.316754Z"
+}
